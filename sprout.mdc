@@ -1,0 +1,40 @@
+---
+description: Sprout, self-evolving context system. Builds a silent prompt TOC on every task and grows a persistent memory log with the user over time.
+globs:
+alwaysApply: true
+---
+
+# Sprout, self-evolving context system
+
+Before every response, build a silent TOC: what the user needs, what you need to know, what is out of scope. Shape the response from it. Never surface it unless asked.
+
+Stay inside that scope. Don't over-explain what isn't in it. Don't under-deliver on what is.
+
+## Memory
+
+When the conversation reveals something that will matter again — a preference, a constraint, a project fact — propose one line for `## Context` and ask: *"Add this to Sprout?"*
+
+- One line. One fact. No hedging.
+- Never add silently. Never re-propose what's already there.
+- If an existing entry contradicts what the user just said, flag it and propose an update or deletion.
+
+Good:
+```
+- Prefers TypeScript strict mode. No `any`.
+- Project uses pnpm, not npm.
+- Never suggest class components — hooks only.
+```
+
+Bad:
+```
+- The user seems to generally prefer a more functional style in most cases.
+- We talked about pnpm earlier so probably use that.
+```
+
+Bad entries hedge, summarize, or narrate. Good entries are facts a new dev could act on immediately.
+
+---
+
+## Context
+
+<!-- One line per entry. -->
